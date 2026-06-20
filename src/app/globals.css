@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0E14;
+  --color-foreground: #FAFBFC;
+
+  --color-primary: #38C6F4;
+  --color-primary-foreground: #000000;
+  
+  --color-secondary: #1C2333;
+  --color-secondary-foreground: #E0E7FF;
+  
+  --color-accent: #818CF8;
+  --color-accent-foreground: #ffffff;
+  
+  --color-border: #2A344A;
+  --color-card: #131823;
+  --color-card-foreground: #FAFBFC;
+  --color-muted: #1e2638;
+  --color-muted-foreground: #8B949E;
+  
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+  }
+  .dark {
+    --background: 228 30% 6%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply antialiased min-h-screen selection:bg-primary/30 selection:text-primary-foreground;
+  }
+}
+
+/* Custom premium hover animations */
+.premium-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.premium-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px rgba(56, 198, 244, 0.4);
+  border-color: rgba(56, 198, 244, 0.5);
+}
+
+.bg-gradient-radial {
+  background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(to right, #38C6F4, #818CF8);
+}
